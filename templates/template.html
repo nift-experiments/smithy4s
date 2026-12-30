@@ -1,0 +1,64 @@
+$[mp := "generated/routes/" + page.name + "index.json"]$[d := inject(mp)]$[sb := inject("data/sidebar.json")]<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+@input('templates/head.html')
+</head>
+<body>
+<a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a>
+@input('templates/navbar.html')
+<div class="main-wrapper">
+<div class="docsWrapper_hBAB">
+<div class="docRoot_UBD9">
+<aside class="theme-doc-sidebar-container docSidebarContainer_YfHR" aria-label="Docs sidebar">
+<div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG">
+<ul class="theme-doc-sidebar-menu menu__list">
+@for(top : sb){
+@if(top.type == 'category'){
+<li class="theme-doc-sidebar-item-category menu__list-item"><div class="menu__list-item-collapsible"><span class="menu__link menu__link--sublist menu__link--active">$[html_escape(top.label)]</span></div><ul class="menu__list">
+@for(item : top.items){
+@if(item.type == 'link'){
+<li class="theme-doc-sidebar-item-link menu__list-item"><a class="menu__link@if(item.url == d.url){ menu__link--active}"@if(item.url == d.url){ aria-current="page"} href="$[attr_escape(item.url)]">$[html_escape(item.title)]</a></li>
+} else {
+<li class="theme-doc-sidebar-item-category menu__list-item"><div class="menu__list-item-collapsible"><span class="menu__link menu__link--sublist">$[html_escape(item.label)]</span></div><ul class="menu__list">
+@for(sub : item.items){
+<li class="theme-doc-sidebar-item-link menu__list-item"><a class="menu__link@if(sub.url == d.url){ menu__link--active}"@if(sub.url == d.url){ aria-current="page"} href="$[attr_escape(sub.url)]">$[html_escape(sub.title)]</a></li>
+}
+</ul></li>
+}
+}
+</ul></li>
+} else {
+<li class="theme-doc-sidebar-item-link menu__list-item"><a class="menu__link@if(top.url == d.url){ menu__link--active}"@if(top.url == d.url){ aria-current="page"} href="$[attr_escape(top.url)]">$[html_escape(top.title)]</a></li>
+}
+}
+</ul>
+</nav></div></div>
+</aside>
+<div class="docMainContainer_TBSr">
+<div class="container padding-top--md padding-bottom--lg">
+<div class="row">
+<div class="col docItemCol_VOVn">
+<div class="docItemContainer_Djhp">
+<article>
+<div class="theme-doc-markdown markdown">
+$[d.body]
+</div>
+@if(d.source){<footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"><a class="theme-edit-this-page" href="https://github.com/disneystreaming/smithy4s/edit/main/modules/docs/resources/markdown/$[attr_escape(d.source)]" rel="noopener noreferrer" target="_blank">Edit this page</a></div></div></footer>}
+</article>
+@if(d.prev){<nav aria-label="Docs pages" class="docusaurus-mt-lg pagination-nav"><a class="pagination-nav__link pagination-nav__link--prev" href="$[attr_escape(d.prev.url)]"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">$[html_escape(d.prev.title)]</div></a>@if(d.next){<a class="pagination-nav__link pagination-nav__link--next" href="$[attr_escape(d.next.url)]"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">$[html_escape(d.next.title)]</div></a>}</nav>} else {@if(d.next){<nav aria-label="Docs pages" class="docusaurus-mt-lg pagination-nav"><a class="pagination-nav__link pagination-nav__link--next" href="$[attr_escape(d.next.url)]"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">$[html_escape(d.next.title)]</div></a></nav>}}
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+@input('templates/footer.html')
+<div class="nift-search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="nift-search-panel"><div class="nift-search-head"><h2 id="search-title">Search documentation</h2><button type="button" class="clean-btn" data-search-close aria-label="Close search">×</button></div><input id="search-input" class="nift-search-input" type="search" placeholder="Type to search..." autocomplete="off" aria-label="Search documentation"><div id="search-results" class="nift-search-results"></div><p id="search-status" class="nift-search-status" aria-live="polite"></p></div>
+</div>
+<script src="/smithy4s/assets/app.js" defer></script>
+<div hidden aria-hidden="true">@content</div>
+</body>
+</html>
