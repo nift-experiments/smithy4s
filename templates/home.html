@@ -1,0 +1,21 @@
+$[d := inject("generated/routes/index.json")]<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+@input('templates/head.html')
+</head>
+<body>
+<a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a>
+@input('templates/navbar.html')
+<div class="main-wrapper">
+<main id="__docusaurus_skipToContent_fallback">
+$[d.body]
+</main>
+</div>
+@input('templates/footer.html')
+<div class="nift-search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="nift-search-panel"><div class="nift-search-head"><h2 id="search-title">Search documentation</h2><button type="button" class="clean-btn" data-search-close aria-label="Close search">×</button></div><input id="search-input" class="nift-search-input" type="search" placeholder="Type to search..." autocomplete="off" aria-label="Search documentation"><div id="search-results" class="nift-search-results"></div><p id="search-status" class="nift-search-status" aria-live="polite"></p></div>
+</div>
+<script src="/smithy4s/assets/app.js" defer></script>
+<div hidden aria-hidden="true">@content</div>
+</body>
+</html>
